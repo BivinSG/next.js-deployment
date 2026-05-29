@@ -7,6 +7,7 @@ export default function Users() {
   const [email, setEmail] = useState("");
   const [users, setUsers] = useState([]);
   const [editId, setEditId] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const fetchUsers = () => {
     fetch("api/users")

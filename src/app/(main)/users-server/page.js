@@ -1,5 +1,6 @@
-export default async function UsersServer() {
-  // Helper function to add delay
+import { Suspense } from "react";
+
+async function UsersServerContent() {
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   // SSR: 3-second delay happens BEFORE page renders (entire page waits)
@@ -11,35 +12,57 @@ export default async function UsersServer() {
   const renderTime = new Date().toLocaleTimeString();
 
   return (
-    <div className="container">
-      <h1 style={{ textAlign: "center" }}>Users (SSR - Server Side)</h1>
-
-      <div style={{ textAlign: "center", color: "#666", fontSize: "14px", marginBottom: "20px" }}>
+    <>
+      <div className="text-center text-secondary small mb-4">
         <p>Page rendered at: {renderTime}</p>
-        <p style={{ fontWeight: "bold" }}>
+        <p className="fw-bold">
           ⏱️ 3-second delay happens BEFORE page renders (notice entire page takes time to load)
         </p>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {users.map((user) => (
-            <tr key={user.id}>
-              <td>{user.id}</td>
-              <td>{user.name}</td>
-              <td>{user.email}</td>
+      <div className="table-responsive">
+        <table className="table table-striped table-bordered align-middle">
+          <thead className="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {users.map((user) => (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.name}</td>
+                <td>{user.email}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+export default function UsersServer() {
+  return (
+    <div className="container">
+      <h1 className="text-center">Users (SSR - Server Side)</h1>
+
+      <Suspense
+        fallback={
+          <div className="d-flex flex-column justify-content-center align-items-center py-5">
+            <div className="spinner-border text-primary" role="status" aria-hidden="true">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+
+            <div className="mt-3 text-muted">Loading users...</div>
+          </div>
+        }
+      >
+        <UsersServerContent />
+      </Suspense>
     </div>
   );
 }

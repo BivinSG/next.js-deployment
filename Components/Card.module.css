@@ -7,9 +7,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  /* background-color: #b3c2c0; */
-  border: 10px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 18px rgba(124, 144, 193, 0.08);
+  background-color: rgb(228, 227, 227);
   cursor: pointer;
   transition: all 0.3s ease;
 }

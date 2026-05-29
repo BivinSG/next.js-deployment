@@ -7,7 +7,6 @@ export default function mainLayout({ children }) {
       <div style={{ flex: "1", padding: "10px" }}>
         <main style={{ flex: "1", padding: "30px" }}>{children}</main>
       </div>
-      <Footer />
     </>
   );
 }

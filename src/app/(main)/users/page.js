@@ -9,10 +9,9 @@ export default function Users() {
   const [renderTime, setRenderTime] = useState(null);
 
   useEffect(() => {
-    const startTime = Date.now();
     setRenderTime(`Page loaded at: ${new Date().toLocaleTimeString()}`);
 
-    // Simulate 3-second delay (CSR: delay happens AFTER page renders)
+    // Simulate 3-second delay
     const delayTimer = setTimeout(() => {
       fetch("https://jsonplaceholder.typicode.com/users")
         .then((res) => res.json())
@@ -27,22 +26,28 @@ export default function Users() {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h1 style={{ textAlign: "center" }}>Users List (CSR)</h1>
-      
-      <div style={{ textAlign: "center", color: "#666", fontSize: "14px", marginBottom: "20px" }}>
+      <h1 className="text-center">Users List (CSR)</h1>
+
+      <div className="text-center text-secondary small mb-4">
         <p>{renderTime}</p>
-        <p style={{ fontWeight: "bold" }}>
-          ⏱️ 3-second delay happens AFTER page renders (notice page loads instantly)
+
+        <p className="fw-bold">
+          ⏱️ 3-second delay happens AFTER page renders (notice page loads
+          instantly)
         </p>
       </div>
 
-      {loading && (
-        <div style={{ textAlign: "center", padding: "40px", fontSize: "18px", color: "#999" }}>
-          ⏳ Loading users... (3 second delay in progress)
-        </div>
-      )}
+      {loading ? (
+        <div className="d-flex flex-column justify-content-center align-items-center py-5">
+          <div className="spinner-border text-primary" role="status" aria-hidden="true">
+            <span className="visually-hidden">Loading...</span>
+          </div>
 
-      {!loading && (
+          <div className="mt-3 text-muted">
+            ⏳ Loading users... (3 second delay in progress)
+          </div>
+        </div>
+      ) : (
         <div
           style={{
             display: "flex",
